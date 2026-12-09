@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villa Ejemplo · Málaga</title>
+<meta name="claude:search" content="Página de ejemplo para una villa vacacional en Málaga. Tiene menú superior, galería de fotos, sección de contacto por WhatsApp y pie de página. Colores suaves en verde azulado y coral. Parecida a la web de una casa rural o alojamiento turístico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf6f0; --surface:#ffffff; --text:#23403e; --muted:#5d7472; --line:#ecdfd3;
+  --main:#1f6f6a; --on-main:#ffffff; --accent:#e5795b; --on-accent:#ffffff; --soft:#f6e3d4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --display:"Playfair Display","Georgia",serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101c1b; --surface:#172625; --text:#eaf3f1; --muted:#a2b9b6; --line:#294240;
+    --main:#5fc4bb; --on-main:#101c1b; --accent:#f08d72; --on-accent:#101c1b; --soft:#1f3836;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101c1b; --surface:#172625; --text:#eaf3f1; --muted:#a2b9b6; --line:#294240;
+  --main:#5fc4bb; --on-main:#101c1b; --accent:#f08d72; --on-accent:#101c1b; --soft:#1f3836;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.05rem;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+
+.demo{background:var(--accent);color:var(--on-accent);font-size:.88rem;text-align:center;padding:.4rem 1rem}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
+.logo{font-family:var(--display);font-weight:700;font-size:1.3rem;text-decoration:none;color:var(--main)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.4rem}
+nav ul a{text-decoration:none;font-weight:600;padding:.3rem 0;border-bottom:2px solid transparent}
+nav ul a:hover{border-bottom-color:var(--accent)}
+
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:3.5rem 0 2.5rem;text-align:center}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6.5vw,3.8rem);line-height:1.1;margin:0 0 .8rem;color:var(--main)}
+.hero p{max-width:46ch;margin:0 auto 1.6rem;color:var(--muted);font-size:1.15rem}
+.btn{display:inline-block;font-family:var(--body);font-weight:700;font-size:1rem;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;background:var(--accent);color:var(--on-accent);transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--main);color:var(--on-main)}
+
+section{padding:3rem 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 .5rem;color:var(--main);text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:50ch;margin:0 auto 2rem}
+
+.gallery{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.photo{aspect-ratio:4/3;border-radius:14px;display:flex;align-items:flex-end;padding:.8rem;color:#fff;font-weight:600;font-size:.95rem;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.p1{background:linear-gradient(150deg,#6cc3bd,#1f6f6a)}
+.p2{background:linear-gradient(150deg,#f3b59f,#e5795b)}
+.p3{background:linear-gradient(150deg,#9fd0a0,#4f8f63)}
+.p4{background:linear-gradient(150deg,#8ec5e6,#3c7fa8)}
+.p5{background:linear-gradient(150deg,#f7d58e,#e0a03c)}
+.p6{background:linear-gradient(150deg,#c9b2e0,#7d62a3)}
+.note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:1rem}
+
+.features{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.8rem}
+.features span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-weight:600;font-size:.95rem}
+
+.contact{background:var(--soft)}
+.cards{display:grid;gap:1rem;grid-template-columns:1fr;max-width:640px;margin:0 auto}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border-radius:14px;padding:1.2rem 1.3rem;border:1px solid var(--line)}
+.card b{display:block;color:var(--main)}
+.cta{text-align:center;margin-top:1.8rem}
+
+footer{background:var(--main);color:var(--on-main);text-align:center;padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.95rem}
+footer strong{font-family:var(--display);font-size:1.3rem;display:block;margin-bottom:.3rem}
+footer a{opacity:.9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="demo">Página de ejemplo: las fotos y los datos se sustituyen por los reales de la villa.</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio">Villa Ejemplo</a>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#fotos">Fotos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" id="inicio">
+    <div class="wrap">
+      <h1>Tu escapada tranquila en Málaga</h1>
+      <p>Una villa con piscina y jardín para descansar en familia o con amigos. Escríbenos y reserva tus fechas directamente.</p>
+      <a class="btn" href="#contacto">Consultar disponibilidad</a>
+    </div>
+  </header>
+
+  <section id="fotos">
+    <div class="wrap">
+      <h2>Conoce la villa</h2>
+      <p class="sub">Un vistazo a los espacios donde vas a pasar tus días de descanso.</p>
+      <div class="gallery">
+        <div class="photo p1">Piscina</div>
+        <div class="photo p2">Salón</div>
+        <div class="photo p3">Jardín</div>
+        <div class="photo p4">Dormitorio</div>
+        <div class="photo p5">Terraza</div>
+        <div class="photo p6">Cocina</div>
+      </div>
+      <p class="note">Aquí irán las fotos reales de la villa.</p>
+      <div class="features">
+        <span>Piscina</span><span>Jardín</span><span>Barbacoa</span><span>Wi-Fi</span><span>Aparcamiento</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2>Contáctanos</h2>
+      <p class="sub">Cuéntanos tus fechas y cuántas personas sois. Te respondemos lo antes posible.</p>
+      <div class="cards">
+        <div class="card"><b>WhatsApp</b>600 000 000</div>
+        <div class="card"><b>Correo</b>correo@ejemplo.com</div>
+        <div class="card"><b>Ubicación</b>Málaga, España</div>
+        <div class="card"><b>Check-in / check-out</b>A partir de las 16:00 / hasta las 11:00</div>
+      </div>
+      <div class="cta">
+        <a class="btn alt" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Villa Ejemplo</strong>
+  Málaga · Nº de registro turístico: se añade el real<br>
+  <a href="#inicio">Volver arriba</a>
+</footer>
+
+</body>
+</html>
